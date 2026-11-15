@@ -1,6 +1,6 @@
 # Ledger API
 
-A REST API for managing bank accounts and money transfers, built with **Java 21** and **Spring Boot 3**. It is designed to handle concurrent transfers safely, to be tested against a real database, and to run as a container in the cloud.
+A REST API for managing bank accounts and money transfers, built with **Java 21** and **Spring Boot 4**. It is designed to handle concurrent transfers safely, to be tested against a real database, and to run as a container in the cloud.
 
 ![CI](https://github.com/dcossua/ledger-api/actions/workflows/ci.yml/badge.svg)
 
@@ -37,7 +37,7 @@ flowchart LR
 | Area | Technology |
 |---|---|
 | Language | Java 21 |
-| Framework | Spring Boot 3 (Web, Data JPA, Validation) |
+| Framework | Spring Boot 4 (Web, Data JPA, Validation) |
 | Database | PostgreSQL + Flyway |
 | Testing | JUnit 5, Mockito, Testcontainers |
 | API docs | springdoc-openapi (Swagger UI) |
@@ -51,7 +51,7 @@ flowchart LR
 **Prerequisites:** Docker (and Java 21 if you want to run it without containers).
 
 ```bash
-git clone https://github.com/<tu-usuario>/ledger-api.git
+git clone https://github.com/dcossua/ledger-api.git
 cd ledger-api
 docker compose up --build
 ```
