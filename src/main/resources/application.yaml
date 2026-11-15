@@ -1,0 +1,7 @@
+spring:
+  application:
+    name: ledger-api
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
