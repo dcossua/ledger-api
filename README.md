@@ -73,6 +73,7 @@ Integration tests use Testcontainers, so Docker must be running.
 |---|---|---|
 | `POST` | `/api/v1/accounts` | Create an account |
 | `GET` | `/api/v1/accounts/{id}` | Get an account and its balance |
+| `POST` | `/api/v1/accounts/{id}/deposits` | Deposit money into an account |
 | `POST` | `/api/v1/transfers` | Transfer money (requires `Idempotency-Key` header) |
 | `GET` | `/api/v1/accounts/{id}/transactions?page=0&size=20` | Paginated transaction history |
 
