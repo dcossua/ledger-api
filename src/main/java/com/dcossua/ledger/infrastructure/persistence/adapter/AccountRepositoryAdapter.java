@@ -1,10 +1,10 @@
-package com.dcossua.ledger.infrastructure.persistence.repository;
+package com.dcossua.ledger.infrastructure.persistence.adapter;
 
 import com.dcossua.ledger.application.port.AccountRepository;
 import com.dcossua.ledger.domain.Account;
 import com.dcossua.ledger.domain.Money;
-import com.dcossua.ledger.infrastructure.persistence.adapter.SpringDataAccountRepository;
 import com.dcossua.ledger.infrastructure.persistence.entity.AccountEntity;
+import com.dcossua.ledger.infrastructure.persistence.repository.SpringDataAccountRepository;
 
 import java.util.Currency;
 import java.util.Optional;

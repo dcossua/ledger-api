@@ -1,11 +1,11 @@
-package com.dcossua.ledger.infrastructure.persistence.repository;
+package com.dcossua.ledger.infrastructure.persistence.adapter;
 
 import com.dcossua.ledger.application.PagedResult;
 import com.dcossua.ledger.application.port.TransferRepository;
 import com.dcossua.ledger.domain.Money;
 import com.dcossua.ledger.domain.Transfer;
-import com.dcossua.ledger.infrastructure.persistence.adapter.SpringDataTransferRepository;
 import com.dcossua.ledger.infrastructure.persistence.entity.TransferEntity;
+import com.dcossua.ledger.infrastructure.persistence.repository.SpringDataTransferRepository;
 
 import java.util.Currency;
 import java.util.Optional;

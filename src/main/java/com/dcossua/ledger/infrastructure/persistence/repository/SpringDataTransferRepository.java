@@ -1,4 +1,4 @@
-package com.dcossua.ledger.infrastructure.persistence.adapter;
+package com.dcossua.ledger.infrastructure.persistence.repository;
 
 import java.util.Optional;
 import org.springframework.data.domain.Page;

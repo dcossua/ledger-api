@@ -1,4 +1,4 @@
-package com.dcossua.ledger.infrastructure.persistence.adapter;
+package com.dcossua.ledger.infrastructure.persistence.repository;
 
 import org.springframework.data.jpa.repository.JpaRepository;
 
