@@ -1,0 +1,10 @@
+spring:
+  application:
+    name: ledger-api
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    open-in-view: false
+    properties:
+      hibernate:
+        order_updates: true
