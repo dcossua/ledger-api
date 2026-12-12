@@ -1,8 +1,8 @@
 # Ledger API
 
-A REST API for managing bank accounts and money transfers, built with **Java 21** and **Spring Boot 4**. It is designed to handle concurrent transfers safely, to be tested against a real database, and to run as a container in the cloud.
+A REST API for managing bank accounts and money transfers, built with **Java 21** and **Spring Boot 4**. It is designed to handle concurrent transfers safely, to be tested against a real database, and to run anywhere as a Docker container.
 
-![CI](https://github.com/dcossua/ledger-api/actions/workflows/ci.yml/badge.svg)s
+![CI](https://github.com/dcossua/ledger-api/actions/workflows/ci.yml/badge.svg)
 
 ---
 
@@ -42,7 +42,6 @@ flowchart LR
 | Build | Maven |
 | Containers | Docker, Docker Compose |
 | CI/CD | GitHub Actions |
-| Cloud | `<OCI / AWS>` |
 
 ## Getting started
 
@@ -111,24 +110,25 @@ docker-compose.yml
 
 ## Testing strategy
 
-- **Unit tests** for domain rules and use cases (JUnit 5, Mockito)
+35 tests in total:
+
+- **Unit tests** for domain rules and use cases (JUnit 5, AssertJ, Mockito)
 - **Integration tests** against a real PostgreSQL instance (Testcontainers)
-- **Concurrency test** that fires simultaneous transfers and checks that no balance goes negative
-- Coverage: `<X %>`
+- **Concurrency tests** that fire simultaneous transfers and check that balances never go negative, that money is never created or lost, and that retried requests move money only once
 
-## CI/CD
+## CI
 
-On every push and pull request, GitHub Actions:
+On every push to `main` or `develop` and on every pull request to `main`, GitHub Actions:
 
-1. Builds the project and runs all tests
+1. Builds the project and runs all tests, including the integration and concurrency tests
 2. Builds the Docker image
-3. Deploys to `<OCI / AWS>` from the `main` branch
 
 ## Roadmap
 
 - [ ] Publish transfer events to **Kafka** and add a notification service
 - [ ] Authentication with Spring Security and JWT
 - [ ] Observability with Micrometer and Prometheus
+- [ ] Automatically retry transfers that fail because of optimistic locking conflicts
 
 ## Author
 
