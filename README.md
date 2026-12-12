@@ -53,7 +53,7 @@ flowchart LR
 ```bash
 git clone https://github.com/dcossua/ledger-api.git
 cd ledger-api
-docker compose up --build
+docker compose --profile app up --build
 ```
 
 - API: http://localhost:8080
