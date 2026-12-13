@@ -27,6 +27,8 @@ import org.mockito.InOrder;
 import org.mockito.InjectMocks;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
+import com.dcossua.ledger.application.port.TransferEventPublisher;
+import com.dcossua.ledger.domain.event.TransferCompletedEvent;
 
 @ExtendWith(MockitoExtension.class)
 class TransferServiceTest {
@@ -36,6 +38,9 @@ class TransferServiceTest {
 
     @Mock
     private TransferRepository transferRepository;
+
+    @Mock
+    private TransferEventPublisher eventPublisher;
 
     @InjectMocks
     private TransferService transferService;
@@ -61,6 +66,14 @@ class TransferServiceTest {
         assertThat(saved.getValue().fromAccountId()).isEqualTo(1L);
         assertThat(saved.getValue().toAccountId()).isEqualTo(2L);
         assertThat(saved.getValue().idempotencyKey()).isEqualTo("key-1");
+
+
+        ArgumentCaptor<TransferCompletedEvent> event =
+                ArgumentCaptor.forClass(TransferCompletedEvent.class);
+        verify(eventPublisher).publish(event.capture());
+        assertThat(event.getValue().fromAccountId()).isEqualTo(1L);
+        assertThat(event.getValue().toAccountId()).isEqualTo(2L);
+        assertThat(event.getValue().amount()).isEqualTo("25.50");
     }
 
     @Test
@@ -72,7 +85,7 @@ class TransferServiceTest {
         Transfer result = transferService.transfer(1L, 2L, new BigDecimal("25.50"), "EUR", "key-1");
 
         assertThat(result).isSameAs(previous);
-        verifyNoInteractions(accountRepository);
+        verifyNoInteractions(accountRepository, eventPublisher);
         verify(transferRepository, never()).save(any(Transfer.class));
     }
 
@@ -90,6 +103,8 @@ class TransferServiceTest {
 
         verify(accountRepository, never()).save(any(Account.class));
         verify(transferRepository, never()).save(any(Transfer.class));
+
+        verifyNoInteractions(eventPublisher);
     }
 
     @Test
@@ -129,7 +144,7 @@ class TransferServiceTest {
                 transferService.transfer(1L, 1L, new BigDecimal("10"), "EUR", "key-1"))
                 .isInstanceOf(InvalidTransferException.class);
 
-        verifyNoInteractions(accountRepository, transferRepository);
+        verifyNoInteractions(accountRepository, transferRepository, eventPublisher);
     }
 
     private static Account account(Long id, String owner, String balance) {
