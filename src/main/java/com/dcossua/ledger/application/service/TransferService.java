@@ -2,10 +2,12 @@ package com.dcossua.ledger.application.service;
 
 import com.dcossua.ledger.application.Currencies;
 import com.dcossua.ledger.application.port.AccountRepository;
+import com.dcossua.ledger.application.port.TransferEventPublisher;
 import com.dcossua.ledger.application.port.TransferRepository;
 import com.dcossua.ledger.domain.Account;
 import com.dcossua.ledger.domain.Money;
 import com.dcossua.ledger.domain.Transfer;
+import com.dcossua.ledger.domain.event.TransferCompletedEvent;
 import com.dcossua.ledger.domain.exception.AccountNotFoundException;
 import java.math.BigDecimal;
 import java.util.Optional;
@@ -17,11 +19,14 @@ public class TransferService {
 
     private final AccountRepository accountRepository;
     private final TransferRepository transferRepository;
+    private final TransferEventPublisher eventPublisher;
 
     public TransferService(AccountRepository accountRepository,
-                           TransferRepository transferRepository) {
+                           TransferRepository transferRepository,
+                           TransferEventPublisher eventPublisher) {
         this.accountRepository = accountRepository;
         this.transferRepository = transferRepository;
+        this.eventPublisher = eventPublisher;
     }
 
     @Transactional
@@ -48,7 +53,11 @@ public class TransferService {
 
         accountRepository.save(first);
         accountRepository.save(second);
-        return transferRepository.save(transfer);
+        Transfer saved = transferRepository.save(transfer);
+
+        // Stored in the same transaction as the transfer (transactional outbox)
+        eventPublisher.publish(TransferCompletedEvent.from(saved));
+        return saved;
     }
 
     private Account findAccount(Long accountId) {
